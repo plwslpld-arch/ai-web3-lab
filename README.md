@@ -11,7 +11,7 @@
 ## 路线图（现在到哪了）
 
 - [x] **阶段 0 起步**：环境（Node / Python / Foundry）、第一段代码读链、建这个 repo
-- [ ] **阶段 1 链上编程地基**：代码读写合约、签名发交易、监听事件、起步多链 ← *现在*
+- [~] **阶段 1 链上编程地基**：✅读/写合约 · ✅代码签名发交易 · ✅监听事件 · ⬜多链 ← *现在*
 - [ ] 阶段 2 合约 & 安全：Foundry 测试 / 部署、亲手复现经典漏洞（重入等）
 - [ ] 阶段 3 DeFi 机制 + 底层：AMM / 借贷清算 / 稳定币 / MEV、EVM / L2
 - [ ] 阶段 4 AI agent 工程：harness / tool use / eval / guardrail
@@ -22,8 +22,11 @@
 
 | 文件 | 干什么 |
 |---|---|
-| [`read-mynft.mjs`](./read-mynft.mjs) | 用 viem 从 Sepolia 读我自己部署的 ERC-721（`name` / `balanceOf`），纯读取、不签名 |
-| [`notes/01-读一个合约.md`](./notes/01-读一个合约.md) | 这段代码背后的机制：三件套、ABI 到底是什么、为什么读链不花钱 |
+| [`read-mynft.mjs`](./read-mynft.mjs) | **读**：用 viem 从 Sepolia 读自部署的 ERC-721（`name` / `balanceOf`），不签名 |
+| [`send-eth.mjs`](./send-eth.mjs) | **写·转账**：代码签名发一笔 ETH 转账（私钥从 gitignore 的 `.env` 读，不弹 MetaMask） |
+| [`wrap-eth.mjs`](./wrap-eth.mjs) | **写·调合约**：`writeContract` 调 WETH `deposit()`，把 ETH 包装成 WETH |
+| [`monitor.mjs`](./monitor.mjs) | **监听**：轮询 `getLogs` 抓 WETH `Deposit` 事件 —— 链上监控的本质 |
+| [`notes/01-读一个合约.md`](./notes/01-读一个合约.md) | 机制笔记：三件套、ABI 是什么、为什么读链不花钱 |
 
 ## 跑起来
 
@@ -42,3 +45,4 @@ lapland 持有数量      = 1 个
 ## 记录
 
 - **2026-06**：阶段 0 通关 —— 环境搭通、第一段读链代码跑通、repo 开张。
+- **2026-06**：阶段 1 核心达标 —— 代码完成链上读、写（转账 + 调合约）、事件监听，全程不点按钮。
